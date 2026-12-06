@@ -670,6 +670,14 @@
     resizeCanvas();
   });
 
+  // Refit when the top scoreboard changes height (scores load, empty/status text).
+  if (typeof ResizeObserver === "function") {
+    const stageResizeObserver = new ResizeObserver(() => {
+      resizeCanvas();
+    });
+    stageResizeObserver.observe(stage);
+  }
+
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});

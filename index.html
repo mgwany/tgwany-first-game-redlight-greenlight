@@ -28,6 +28,13 @@
     </header>
 
     <div class="play-layout">
+      <aside id="highScorePanel" class="high-score-panel" aria-label="High scores">
+        <h2 class="high-score-title">HIGH SCORE</h2>
+        <ol id="highScoreList" class="high-score-list"></ol>
+        <p id="highScoreEmpty" class="high-score-empty">No scores yet — finish a run to claim a spot.</p>
+        <p id="highScoreStatus" class="high-score-status" aria-live="polite"></p>
+      </aside>
+
       <main id="stage" class="stage" role="application" aria-label="Red Light Green Light game. Tap or use arrow keys to move.">
         <canvas id="game" width="800" height="500"></canvas>
         <div id="overlay" class="overlay hidden" aria-live="assertive">
@@ -52,13 +59,6 @@
           <p id="overlayAction" class="overlay-action">Tap the screen to continue</p>
         </div>
       </main>
-
-      <aside id="highScorePanel" class="high-score-panel" aria-label="High scores">
-        <h2 class="high-score-title">HIGH SCORE</h2>
-        <ol id="highScoreList" class="high-score-list"></ol>
-        <p id="highScoreEmpty" class="high-score-empty">No scores yet — finish a run to claim a spot.</p>
-        <p id="highScoreStatus" class="high-score-status" aria-live="polite"></p>
-      </aside>
     </div>
 
     <footer class="light-bar" aria-hidden="true">

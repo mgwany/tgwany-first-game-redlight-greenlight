@@ -88,7 +88,8 @@ body {
 .play-layout {
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem);
+  grid-template-columns: 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
   gap: 0.65rem;
   align-items: stretch;
 }
@@ -217,19 +218,21 @@ body {
 
 .high-score-panel {
   min-height: 0;
+  max-height: min(26vh, 11.5rem);
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.75rem 0.8rem;
+  gap: 0.35rem;
+  padding: 0.55rem 0.7rem;
   border-radius: 16px;
   background: var(--panel);
   border: 1px solid var(--panel-border);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .high-score-title {
   margin: 0;
-  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  font-size: clamp(0.9rem, 2.4vw, 1.05rem);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-align: center;
@@ -242,6 +245,10 @@ body {
   overflow: auto;
   flex: 1;
   min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  column-gap: 0.75rem;
+  align-content: start;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
@@ -251,9 +258,9 @@ body {
   grid-template-columns: 1.6rem minmax(0, 1fr) auto;
   gap: 0.35rem;
   align-items: baseline;
-  padding: 0.35rem 0.15rem;
+  padding: 0.28rem 0.1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: clamp(0.82rem, 2vw, 0.95rem);
+  font-size: clamp(0.8rem, 2vw, 0.92rem);
 }
 
 .high-score-list li:last-child {
@@ -352,12 +359,15 @@ body {
   }
 
   .play-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(220px, 52vh) auto;
+    grid-template-rows: auto minmax(220px, 1fr);
   }
 
   .high-score-panel {
-    max-height: 40vh;
+    max-height: min(32vh, 11rem);
+  }
+
+  .high-score-list {
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
   }
 }
 
@@ -373,12 +383,18 @@ body {
   }
 
   .play-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 12rem);
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
     gap: 0.45rem;
   }
 
   .high-score-panel {
-    padding: 0.45rem 0.55rem;
+    max-height: min(30vh, 7.5rem);
+    padding: 0.4rem 0.55rem;
+  }
+
+  .high-score-list {
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   }
 
   .light-bar {
